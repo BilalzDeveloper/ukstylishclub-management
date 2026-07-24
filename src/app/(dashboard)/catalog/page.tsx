@@ -39,19 +39,22 @@ export default function CatalogPage() {
         <span className="sub mono">{live ? "→ Telegram channel" : "→ dev run (not sent)"}</span>
       </div>
 
-      <div className="grid">
-        {catalog.items.length === 0 && (
-          <div className="card"><div className="desc">Nothing published yet — approve drafts on the Products page and they land here.</div></div>
-        )}
-        {catalog.items.map((i) => (
-          <div className="card" key={i.id}>
-            <div className="head">
-              <span className="title"><span className="ico">🖼️</span>{i.title}</span>
-              <span className="pill live mono">£{i.price?.toFixed(2) ?? "?"}</span>
-            </div>
-            <div className="desc">{i.collection ?? "—"} · {i.vendor ?? "vendor?"}</div>
+      <div className="card" style={{ marginTop: 20 }}>
+        <div className="head">
+          <span className="title">🛍️ Catalog page — this week&apos;s drop ({catalog.items.length})</span>
+          <a className="btn" href="/drop" target="_blank" rel="noreferrer">Open catalog page ↗</a>
+        </div>
+        <div className="desc">
+          The shareable &ldquo;Today&apos;s Drop&rdquo; page — two products per row, each with
+          photo, caption and price. This is the page catalog broadcasts link to.
+        </div>
+        {catalog.items.length === 0 ? (
+          <div className="banner" style={{ marginTop: 12 }}>Nothing published yet — approve drafts on the Products page and they appear here.</div>
+        ) : (
+          <div style={{ marginTop: 12, border: "1px solid var(--border)", borderRadius: 10, overflow: "hidden", background: "#fff" }}>
+            <iframe src="/drop" title="Catalog page preview" style={{ width: "100%", height: 640, border: "none", display: "block" }} />
           </div>
-        ))}
+        )}
       </div>
 
       <h2 style={{ fontSize: 15, marginTop: 30, marginBottom: 4 }}>Broadcast history</h2>

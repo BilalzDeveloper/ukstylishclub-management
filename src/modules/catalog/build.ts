@@ -12,6 +12,9 @@ export function buildCatalog(): Catalog {
       collection: d.collection,
       vendor: d.vendor,
       photoName: d.photos[0]?.name,
+      photoUrl: d.photos[0]?.url ?? null,
+      sizes: d.sizes,
+      colour: d.colours[0] ?? null,
       shopifyProductId: d.shopifyProductId,
     }));
   return { builtAt: new Date().toISOString(), items };
