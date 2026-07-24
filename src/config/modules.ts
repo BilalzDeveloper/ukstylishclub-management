@@ -50,6 +50,28 @@ export const MODULES: ModuleDef[] = [
       "Bundle the day's arrivals and broadcast across Telegram, WhatsApp/Instagram, and the 'Today's Drop' collection.",
   },
   {
+    id: "seo",
+    label: "SEO",
+    path: "/seo",
+    icon: "🔎",
+    group: "Growth",
+    milestone: "M3+",
+    status: "live",
+    blurb:
+      "Audit product titles and meta for search — fix vendor-code-led titles that hurt discovery and Google Shopping.",
+  },
+  {
+    id: "marketing",
+    label: "Marketing",
+    path: "/marketing",
+    icon: "✨",
+    group: "Growth",
+    milestone: "M3+",
+    status: "live",
+    blurb:
+      "Generate social captions, hashtags, and a launch email for the drop — in UKSC brand voice, copy-paste ready.",
+  },
+  {
     id: "approvals",
     label: "Approvals",
     path: "/approvals",
