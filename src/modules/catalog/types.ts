@@ -7,6 +7,9 @@ export interface CatalogItem {
   collection: string | null;
   vendor: string | null;
   photoName?: string;
+  photoUrl?: string | null;
+  sizes?: string[];
+  colour?: string | null;
   shopifyProductId?: string;
 }
 
