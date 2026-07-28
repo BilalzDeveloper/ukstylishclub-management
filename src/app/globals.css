@@ -153,6 +153,23 @@ footer.foot { color: var(--muted); font-size: 12px; padding: 26px; border-top: 1
 .pu-lines { color: #43474b; }
 .pu-sub { text-align: right; color: var(--accent); font-weight: 600; }
 
+/* Edit-before-publish form */
+.editbox { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
+.editbox > summary { cursor: pointer; padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--text); list-style: none; }
+.editbox > summary::-webkit-details-marker { display: none; }
+.editbox > summary:hover { color: var(--accent); }
+.editform { padding: 4px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.editform label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.editform input, .editform select {
+  font: inherit; font-size: 13px; color: var(--text); background: #fff;
+  border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px 10px; width: 100%;
+}
+.editform input:focus, .editform select:focus { outline: 2px solid #cfe0f5; border-color: var(--blue); }
+.editform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .editform .two { grid-template-columns: 1fr; } }
+.editform .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.editform button { align-self: flex-start; }
+
 /* Content blocks (SEO / Marketing) */
 .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin-top: 10px; font-size: 13px; }
 .kv .k { color: var(--muted); }
