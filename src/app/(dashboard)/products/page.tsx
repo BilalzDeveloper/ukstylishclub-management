@@ -1,8 +1,9 @@
 import { listDrafts } from "@/modules/onboarding/store";
 import { shopifyConfigured } from "@/lib/shopify/client";
 import { telegramConfigured } from "@/lib/telegram/bot";
+import { PRODUCT_TYPES } from "@/config/catalog";
 import type { ProductDraft } from "@/modules/onboarding/types";
-import { approveAction, rejectAction } from "./actions";
+import { approveAction, rejectAction, saveDraftAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -90,16 +91,73 @@ function DraftCard({ d }: { d: ProductDraft }) {
       )}
 
       {isDraft && (
-        <div className="actions">
-          <form action={approveAction}>
-            <input type="hidden" name="id" value={d.id} />
-            <button className="btn approve" type="submit">Approve &amp; publish</button>
-          </form>
-          <form action={rejectAction}>
-            <input type="hidden" name="id" value={d.id} />
-            <button className="btn reject" type="submit">Reject</button>
-          </form>
-        </div>
+        <>
+          <details className="editbox">
+            <summary>✏️ Edit before publishing</summary>
+            <form action={saveDraftAction} className="editform">
+              <input type="hidden" name="id" value={d.id} />
+
+              <label>
+                <span>Title</span>
+                <input name="title" defaultValue={d.suggestedTitle} />
+              </label>
+
+              <div className="two">
+                <label>
+                  <span>Vendor</span>
+                  <input name="vendor" defaultValue={d.vendor ?? ""} placeholder="e.g. Rag" />
+                </label>
+                <label>
+                  <span>Product type</span>
+                  <select name="productType" defaultValue={d.productType ?? ""}>
+                    <option value="">— none —</option>
+                    {PRODUCT_TYPES.map((t) => (
+                      <option key={t} value={t}>{t}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                <span>Sizes (comma separated)</span>
+                <input name="sizes" defaultValue={d.sizes.join(", ")} placeholder="S, M, L, XL" />
+              </label>
+
+              <label>
+                <span>Colours (comma separated)</span>
+                <input name="colours" defaultValue={d.colours.join(", ")} placeholder="Black, White" />
+              </label>
+
+              <div className="two">
+                <label>
+                  <span>Cost price (£)</span>
+                  <input name="costPrice" defaultValue={d.costPrice ?? ""} placeholder="22" />
+                </label>
+                <label>
+                  <span>Sell price (£) — blank = auto from margin rules</span>
+                  <input name="sellPrice" defaultValue={d.sellPrice ?? ""} placeholder="34.99" />
+                </label>
+              </div>
+
+              <div className="hint">
+                Changing the product type updates the collection automatically. Saving marks
+                the draft human-verified and clears AI warnings.
+              </div>
+              <button className="btn" type="submit">Save changes</button>
+            </form>
+          </details>
+
+          <div className="actions">
+            <form action={approveAction}>
+              <input type="hidden" name="id" value={d.id} />
+              <button className="btn approve" type="submit">Approve &amp; publish</button>
+            </form>
+            <form action={rejectAction}>
+              <input type="hidden" name="id" value={d.id} />
+              <button className="btn reject" type="submit">Reject</button>
+            </form>
+          </div>
+        </>
       )}
     </div>
   );
