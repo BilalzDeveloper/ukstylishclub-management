@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MODULES, GROUPS, STORE } from "@/config/modules";
+import { gateEnabled } from "@/lib/auth";
 
 export default function DashboardLayout({
   children,
@@ -38,6 +39,11 @@ export default function DashboardLayout({
           <span className="pill scaffold dot mono">M0 · SCAFFOLDING</span>
           <span className="store">
             <b>{STORE.name}</b> · {STORE.domain} · {STORE.currency}
+            {gateEnabled() && (
+              <a className="btn" href="/api/login?logout=1" style={{ marginLeft: 12, padding: "4px 10px", fontSize: 12 }}>
+                Sign out
+              </a>
+            )}
           </span>
         </div>
         <main className="content">{children}</main>
