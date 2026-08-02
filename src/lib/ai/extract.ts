@@ -4,6 +4,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { env } from "@/config/env";
 import { PRODUCT_TYPES } from "@/config/catalog";
+import { recordUsage } from "@/modules/ai-usage/store";
 import type { Submission } from "@/modules/onboarding/types";
 
 export interface Classification {
@@ -63,6 +64,14 @@ async function classifyWithClaude(
       },
     ],
   });
+  // Record what this call cost, so AI spend is visible per product onboarded.
+  recordUsage({
+    model: env.AI_MODEL_SMART,
+    purpose: "product classification",
+    inputTokens: msg.usage?.input_tokens ?? 0,
+    outputTokens: msg.usage?.output_tokens ?? 0,
+  });
+
   const text = msg.content.find((b) => b.type === "text");
   const parsed = JSON.parse((text && "text" in text ? text.text : "{}").trim());
   const productType: string | null = parsed.productType ?? null;

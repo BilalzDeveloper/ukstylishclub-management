@@ -2,8 +2,15 @@ import { listDrafts } from "@/modules/onboarding/store";
 import { shopifyConfigured } from "@/lib/shopify/client";
 import { telegramConfigured } from "@/lib/telegram/bot";
 import { PRODUCT_TYPES } from "@/config/catalog";
+import { mergeCandidates } from "@/modules/onboarding/regroup";
 import type { ProductDraft } from "@/modules/onboarding/types";
-import { approveAction, rejectAction, saveDraftAction } from "./actions";
+import {
+  approveAction,
+  rejectAction,
+  saveDraftAction,
+  mergeAction,
+  splitAction,
+} from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +51,7 @@ export default function ProductsPage() {
 
 function DraftCard({ d }: { d: ProductDraft }) {
   const isDraft = d.status === "draft";
+  const candidates = isDraft ? mergeCandidates(d.id) : [];
   return (
     <div className={`draft ${d.status}`}>
       <div className="row1">
@@ -145,6 +153,50 @@ function DraftCard({ d }: { d: ProductDraft }) {
               </div>
               <button className="btn" type="submit">Save changes</button>
             </form>
+          </details>
+
+          <details className="editbox">
+            <summary>🔀 Merge or split (wrong photo grouping)</summary>
+            <div className="editform">
+              <div className="hint">
+                Merge when these photos are the <b>same item from different angles</b> —
+                photos combine into one product. Split when one draft holds{" "}
+                <b>different items</b> — each photo becomes its own product.
+              </div>
+
+              {candidates.length > 0 ? (
+                <form action={mergeAction}>
+                  <input type="hidden" name="id" value={d.id} />
+                  <div className="mergelist">
+                    {candidates.map((c) => (
+                      <label key={c.id} className="mergeopt">
+                        <input type="checkbox" name="mergeWith" value={c.id} />
+                        <span>
+                          {c.suggestedTitle}{" "}
+                          <span className="mono" style={{ color: "var(--muted)" }}>
+                            · {c.photos.length} photo{c.photos.length === 1 ? "" : "s"}
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  <button className="btn" type="submit">
+                    Merge selected into &ldquo;{d.suggestedTitle}&rdquo;
+                  </button>
+                </form>
+              ) : (
+                <div className="hint">No other pending drafts to merge with.</div>
+              )}
+
+              {d.photos.length > 1 && (
+                <form action={splitAction} style={{ marginTop: 10 }}>
+                  <input type="hidden" name="id" value={d.id} />
+                  <button className="btn" type="submit">
+                    Split into {d.photos.length} separate products
+                  </button>
+                </form>
+              )}
+            </div>
           </details>
 
           <div className="actions">
