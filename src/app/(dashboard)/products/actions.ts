@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { publishDraft, rejectDraft } from "@/modules/onboarding/pipeline";
 import { getDraft, upsertDraft } from "@/modules/onboarding/store";
+import { mergeDrafts, splitDraft } from "@/modules/onboarding/regroup";
 import { collectionForType } from "@/config/catalog";
 import { computeSellPrice } from "@/modules/pricing/engine";
 
@@ -71,5 +72,19 @@ export async function saveDraftAction(formData: FormData): Promise<void> {
     pricingNote: sellInput != null ? "set manually" : draft.pricingNote,
   });
 
+  revalidatePath("/products");
+}
+
+/** Combine drafts that are actually the same item shot from different angles. */
+export async function mergeAction(formData: FormData): Promise<void> {
+  const primary = String(formData.get("id"));
+  const others = formData.getAll("mergeWith").map(String).filter(Boolean);
+  if (others.length) mergeDrafts([primary, ...others]);
+  revalidatePath("/products");
+}
+
+/** Break one draft into one product per photo, when the AI lumped items together. */
+export async function splitAction(formData: FormData): Promise<void> {
+  splitDraft(String(formData.get("id")));
   revalidatePath("/products");
 }

@@ -169,6 +169,9 @@ footer.foot { color: var(--muted); font-size: 12px; padding: 26px; border-top: 1
 @media (max-width: 560px) { .editform .two { grid-template-columns: 1fr; } }
 .editform .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
 .editform button { align-self: flex-start; }
+.mergelist { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 10px; }
+.mergeopt { flex-direction: row !important; align-items: center; gap: 8px; font-size: 13px; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+.mergeopt input { width: auto; }
 
 /* Content blocks (SEO / Marketing) */
 .kv { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; margin-top: 10px; font-size: 13px; }
