@@ -3,17 +3,20 @@
 The console is a standard Next.js app. It builds and runs with **no environment
 variables** (seeded/heuristic data), so you can get a clickable live URL fast.
 
-## ⚠️ Read first — there is no login yet
+## ⚠️ Read first — set a password before any live token
 
-The console has **no authentication** (the `ADMIN_ALLOWLIST` gate is planned, not
-built). A public deploy is therefore **world-readable and world-clickable**.
+The console has a single shared-password login. It is **only on when
+`APP_PASSWORD` is set**; without it the console is open to anyone (demo mode).
 
-- **For a look-and-click demo:** deploy with **no live tokens set**. Then the
-  worst anyone can do is click around seeded data — no live store writes happen.
-- **Do NOT** set `SHOPIFY_ADMIN_ACCESS_TOKEN`, `TELEGRAM_BOT_TOKEN`, or
-  `ANTHROPIC_API_KEY` on a public, unauthenticated deploy — with those set, a
-  stranger hitting `/products` could publish to your live store or trigger
-  dispatches. Add auth before any tokened deploy.
+- **For a look-and-click demo:** deploy with **no live tokens and no password**.
+  The worst anyone can do is click around seeded data.
+- **Before setting** `SHOPIFY_ADMIN_ACCESS_TOKEN`, `TELEGRAM_BOT_TOKEN` or
+  `ANTHROPIC_API_KEY` on a public deploy, set `APP_PASSWORD` — otherwise a
+  stranger hitting `/products` could publish to your live store.
+- With `APP_PASSWORD` set, also set `TELEGRAM_WEBHOOK_SECRET` (and pass the same
+  value as `secret_token` to Telegram's `setWebhook`). The webhook is reachable
+  without the password, so it refuses updates until this secret is configured.
+- `/drop` (the customer catalog page) stays public by design.
 
 ## Option A — Vercel (fastest, zero CLI)
 
@@ -52,6 +55,7 @@ docker run -p 3000:3000 uksc      # http://localhost:3000
 | `ANTHROPIC_API_KEY` | Claude classification (else keyword heuristic) |
 | `SHOPIFY_ADMIN_ACCESS_TOKEN` (+ `SHOPIFY_STORE_DOMAIN`) | Real product publishing |
 | `DATABASE_URL` | Not needed yet — storage is the interim JSON store until the Prisma swap |
+| `APP_PASSWORD` | Turns on the console login (required before any live token on a public deploy) |
 
 See `.env.example` for the full list. **Heed the security note above before
 setting any of these on a public deploy.**
