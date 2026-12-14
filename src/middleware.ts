@@ -12,6 +12,9 @@ const PUBLIC_PREFIXES = [
   "/drop",
   "/_next",
   "/favicon",
+  // Phone install: the browser fetches these before anyone signs in.
+  "/manifest.webmanifest",
+  "/icons/",
 ];
 
 export async function middleware(req: NextRequest) {

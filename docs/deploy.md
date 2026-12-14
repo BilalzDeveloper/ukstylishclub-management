@@ -59,3 +59,14 @@ docker run -p 3000:3000 uksc      # http://localhost:3000
 
 See `.env.example` for the full list. **Heed the security note above before
 setting any of these on a public deploy.**
+
+## Install it on a phone
+
+Once the console is deployed (it must be on an `https://` URL, not `localhost`):
+
+- **Android (Chrome):** open the console, tap the **⋮** menu → **Install app**
+  (or **Add to Home screen**).
+- **iPhone (Safari):** open the console, tap **Share** → **Add to Home Screen**.
+
+It then opens full-screen from a "UKSC" icon. It's the same app as the website,
+so every deploy updates the phone too — there is nothing to publish to an app store.
