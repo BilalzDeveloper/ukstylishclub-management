@@ -21,5 +21,7 @@ ENV HOSTNAME=0.0.0.0
 # Standalone output bundles a minimal server + only the deps it needs.
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
+# Static files (app icons for the phone install) are not part of standalone output.
+COPY --from=build /app/public ./public
 EXPOSE 3000
 CMD ["node", "server.js"]
