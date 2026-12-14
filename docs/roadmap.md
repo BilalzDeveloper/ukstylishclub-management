@@ -1,10 +1,15 @@
 # Roadmap
 
 Phased build order. Each milestone is independently shippable and leaves the system
-in a working state. The current phase is **M0 (scaffolding)**; this repo holds the
-docs and the empty skeleton.
+in a working state.
 
-## M0 — Foundation  ← we are here
+**Status (December 2026):** M0 is done apart from the database — data is still
+kept in JSON files under `.data/`, and `prisma migrate` is not wired in yet. Much
+of M1 is built: the Telegram webhook, AI extraction, review drafts and publishing
+to Shopify, behind a password-protected console. Treat the rest as not started
+unless the code says otherwise.
+
+## M0 — Foundation
 - Repo skeleton, `prisma/schema.prisma`, `.env.example`, build configs.
 - Next.js app boots; dashboard shell renders.
 - Database connected; `prisma migrate dev` applies cleanly.

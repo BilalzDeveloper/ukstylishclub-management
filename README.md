@@ -1,6 +1,6 @@
 # Ukstylishclub Management
 
-The single repository for running **UK Stylish Club** (ukstylishclub.myshopify.com):
+The single repository for running **UK Stylish Club** (`uk-stylish.myshopify.com`, storefront www.ukstylishclub.com):
 one place that covers every function of managing the store — product onboarding,
 marketing, customer engagement, sales analytics, and SEO — with the goal of
 **minimal human intervention**. Vendors send products over Telegram, AI turns
@@ -12,8 +12,8 @@ delivers.
 ## Try it live (token-less demo)
 
 One-click deploy in **safe demo mode** — no store tokens, seeded data, nothing
-touches the real store. (The console has no login yet, so only deploy token-less
-until a gate is added — see [`docs/deploy.md`](docs/deploy.md).)
+touches the real store. Set `APP_PASSWORD` before adding any live token to a
+public deploy — see [`docs/deploy.md`](docs/deploy.md).
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/BilalzDeveloper/ukstylishclub-management) &nbsp;
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/BilalzDeveloper/ukstylishclub-management)
@@ -85,15 +85,20 @@ for the session workflow that keeps this repo conflict-free.
 | [`docs/integrations/`](docs/integrations/) | Telegram, Shopify, Meta, courier |
 | [`docs/adr/`](docs/adr/) | Architecture decision records |
 
-## Stack (system, once code lands)
+## Stack
 
 TypeScript · Next.js (App Router) · Postgres + Prisma · grammY (Telegram) ·
 Shopify Admin GraphQL API · Claude multimodal AI · Meta WhatsApp/Instagram ·
 pluggable courier providers. See [`docs/architecture.md`](docs/architecture.md).
 
 ```bash
-pnpm install
-cp .env.example .env        # fill in credentials
-pnpm prisma migrate dev     # create the database schema
-pnpm dev                    # dashboard + webhooks on http://localhost:3000
+npm install
+cp .env.example .env        # fill in credentials (all optional for a local look)
+npm run dev                 # dashboard + webhooks on http://localhost:3000
+npm run typecheck           # same check CI runs on every pull request
 ```
+
+Data is kept in JSON files under `.data/` for now; the Prisma/Postgres schema in
+`prisma/` is designed but not wired in yet (see [`docs/roadmap.md`](docs/roadmap.md)).
+
+Working on this with someone else? Read [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -1,10 +1,18 @@
 // Gate every admin route behind the session cookie.
-// Public by design: /drop (the customer catalog page) and /login.
+// Public by design: /drop (the customer catalog page), /login, and the Telegram
+// webhook (Telegram can't sign in; the route checks its own secret header instead).
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, sessionValid, gateEnabled } from "@/lib/auth";
 
 // /api/login must be public or the sign-in POST is itself redirected to /login.
-const PUBLIC_PREFIXES = ["/login", "/api/login", "/drop", "/_next", "/favicon"];
+const PUBLIC_PREFIXES = [
+  "/login",
+  "/api/login",
+  "/api/telegram/webhook",
+  "/drop",
+  "/_next",
+  "/favicon",
+];
 
 export async function middleware(req: NextRequest) {
   if (!gateEnabled()) return NextResponse.next(); // demo mode: no password configured

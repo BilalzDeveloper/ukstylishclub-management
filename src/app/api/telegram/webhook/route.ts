@@ -4,6 +4,7 @@
 // — each message becomes one submission for now.
 import { NextResponse } from "next/server";
 import { env } from "@/config/env";
+import { gateEnabled } from "@/lib/auth";
 import { ingestSubmission } from "@/modules/onboarding/pipeline";
 import { fileUrl } from "@/lib/telegram/bot";
 import type { Submission, SubmissionPhoto } from "@/modules/onboarding/types";
@@ -15,6 +16,12 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  // The middleware lets this route past the console password, so when the console
+  // is protected (APP_PASSWORD set) the webhook must be protected by its own secret.
+  if (gateEnabled() && !env.TELEGRAM_WEBHOOK_SECRET) {
+    console.error("telegram webhook: set TELEGRAM_WEBHOOK_SECRET when APP_PASSWORD is set");
+    return NextResponse.json({ ok: false }, { status: 503 });
+  }
   if (env.TELEGRAM_WEBHOOK_SECRET) {
     const secret = req.headers.get("x-telegram-bot-api-secret-token");
     if (secret !== env.TELEGRAM_WEBHOOK_SECRET) {
